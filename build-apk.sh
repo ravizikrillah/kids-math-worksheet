@@ -38,13 +38,13 @@ cp -R index.html assets manifest.json www/
 echo "🔄 Menyinkronkan aset ke project Android..."
 npx cap sync android
 
-# 5. Kompilasi APK menggunakan Gradle
-echo "⚙️ Mengompilasi APK Android menggunakan Gradle..."
+# 5. Kompilasi APK Release (Signed) menggunakan Gradle
+echo "⚙️ Mengompilasi Release APK Android menggunakan Gradle..."
 cd android
-./gradlew assembleDebug
+./gradlew assembleRelease
 
 # 6. Salin file APK ke root project
-OUTPUT_APK="app/build/outputs/apk/debug/app-debug.apk"
+OUTPUT_APK="app/build/outputs/apk/release/app-release.apk"
 DEST_APK="../KidsMathWorksheet.apk"
 
 if [ -f "$OUTPUT_APK" ]; then
