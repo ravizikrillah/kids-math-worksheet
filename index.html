@@ -1217,14 +1217,14 @@
     <!-- Scratchpad Overlay -->
     <div class="scratchpad-overlay" id="scratchpadOverlay">
       <div class="scratchpad-toolbar">
-        <span style="font-weight: 700; font-size: 1.1rem"
+        <span id="lblScratchpadTitle" style="font-weight: 700; font-size: 1.1rem"
           >✏️ Kertas Buram Digital Anak</span
         >
         <div style="display: flex; gap: 10px">
-          <button class="btn btn-accent" onclick="clearScratchpad()">
+          <button class="btn btn-accent" id="lblScratchpadClear" onclick="clearScratchpad()">
             🔄 Hapus Coretan
           </button>
-          <button class="btn btn-primary" onclick="toggleScratchpad()">
+          <button class="btn btn-primary" id="lblScratchpadClose" onclick="toggleScratchpad()">
             ❌ Tutup Buram
           </button>
         </div>
@@ -1248,94 +1248,105 @@
         </p>
 
         <div class="print-header-fields">
-          <span>Nama: ____________________</span>
-          <span>Kelas: _________</span>
-          <span>Tanggal: ____________</span>
-          <span>Nilai: ______ / 100</span>
+          <span id="printName">Nama: ____________________</span>
+          <span id="printClass">Kelas: _________</span>
+          <span id="printDate">Tanggal: ____________</span>
+          <span id="printScore">Nilai: ______ / 100</span>
         </div>
       </div>
 
       <!-- Generator Options Panel -->
       <div class="config-panel">
         <div class="config-header">
-          <h3>⚙️ Pengaturan Lembar Soal</h3>
-          <select
-            id="themeSelect"
-            class="theme-select-box"
-            onchange="changeTheme(this.value)"
-          >
-            <option value="default">🎨 Tema: Pelangi Ceria</option>
-            <option value="dino">🦖 Tema: Dunia Dinosaurus</option>
-            <option value="space">🚀 Tema: Petualangan Angkasa</option>
-            <option value="ocean">🐙 Tema: Bawah Laut</option>
-            <option value="fairy">👑 Tema: Istana Dongeng</option>
-          </select>
+          <h3 id="lblConfigTitle">⚙️ Pengaturan Lembar Soal</h3>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+            <select
+              id="langSelect"
+              class="theme-select-box"
+              onchange="changeLanguage(this.value)"
+              style="border-color: #35A7FF; font-weight: 700;"
+            >
+              <option value="id">🇮🇩 Bahasa Indonesia</option>
+              <option value="en">🇬🇧 English</option>
+            </select>
+            <select
+              id="themeSelect"
+              class="theme-select-box"
+              onchange="changeTheme(this.value)"
+            >
+              <option value="default" id="optThemeDefault">🎨 Tema: Pelangi Ceria</option>
+              <option value="dino" id="optThemeDino">🦖 Tema: Dunia Dinosaurus</option>
+              <option value="space" id="optThemeSpace">🚀 Tema: Petualangan Angkasa</option>
+              <option value="ocean" id="optThemeOcean">🐙 Tema: Bawah Laut</option>
+              <option value="fairy" id="optThemeFairy">👑 Tema: Istana Dongeng</option>
+            </select>
+          </div>
         </div>
 
         <!-- Row 1: Dropdowns Grid -->
         <div class="config-grid">
           <div class="config-group">
-            <label for="maxSoal">1. Jumlah Soal:</label>
+            <label for="maxSoal" id="lblMaxSoal">1. Jumlah Soal:</label>
             <select id="maxSoal" onchange="generateNewQuestions()">
-              <option value="10">10 Soal (1 Halaman)</option>
-              <option value="20" selected>20 Soal (2 Halaman)</option>
-              <option value="30">30 Soal (3 Halaman)</option>
+              <option value="10" id="optSoal10">10 Soal (1 Halaman)</option>
+              <option value="20" id="optSoal20" selected>20 Soal (2 Halaman)</option>
+              <option value="30" id="optSoal30">30 Soal (3 Halaman)</option>
             </select>
           </div>
 
           <div class="config-group">
-            <label for="maxHasil">2. Batas Angka Maksimum:</label>
+            <label for="maxHasil" id="lblMaxHasil">2. Batas Angka Maksimum:</label>
             <select id="maxHasil" onchange="generateNewQuestions()">
-              <option value="10">Di Bawah 10 (TK / PAUD)</option>
-              <option value="20">Di Bawah 20 (Kelas 1 SD)</option>
-              <option value="30" selected>Di Bawah 30 (Sedang)</option>
-              <option value="50">Di Bawah 50 (Tantangan)</option>
+              <option value="10" id="optMax10">Di Bawah 10 (TK / PAUD)</option>
+              <option value="20" id="optMax20">Di Bawah 20 (Kelas 1 SD)</option>
+              <option value="30" id="optMax30" selected>Di Bawah 30 (Sedang)</option>
+              <option value="50" id="optMax50">Di Bawah 50 (Tantangan)</option>
             </select>
           </div>
 
           <div class="config-group">
-            <label for="answerMode">3. Mode Jawaban:</label>
+            <label for="answerMode" id="lblAnswerMode">3. Mode Jawaban:</label>
             <select id="answerMode" onchange="generateNewQuestions()">
-              <option value="input" selected>✍️ Input Angka Langsung</option>
-              <option value="mc">🔘 Pilihan Ganda (4 Tombol)</option>
+              <option value="input" id="optModeInput" selected>✍️ Input Angka Langsung</option>
+              <option value="mc" id="optModeMc">🔘 Pilihan Ganda (4 Tombol)</option>
             </select>
           </div>
 
           <div class="config-group">
-            <label for="layoutMode">4. Layout Gambar:</label>
+            <label for="layoutMode" id="lblLayoutMode">4. Layout Gambar:</label>
             <select id="layoutMode" onchange="generateNewQuestions()">
-              <option value="standard" selected>🎨 Standar Ceria</option>
-              <option value="tenframe">🧮 Ten-Frame Grid (5/10-an)</option>
+              <option value="standard" id="optLayoutStd" selected>🎨 Standar Ceria</option>
+              <option value="tenframe" id="optLayoutTen">🧮 Ten-Frame Grid (5/10-an)</option>
             </select>
           </div>
 
           <div class="config-group">
-            <label for="bgmStyleSelect">5. Genre Musik BGM:</label>
+            <label for="bgmStyleSelect" id="lblBgmStyle">5. Genre Musik BGM:</label>
             <select id="bgmStyleSelect" onchange="changeBGMStyle(this.value)">
-              <option value="lullaby" selected>
+              <option value="lullaby" id="optBgmLullaby" selected>
                 🎵 Ceria & Santai (Happy Lullaby)
               </option>
-              <option value="retro">🕹️ 8-Bit Retro Video Game</option>
-              <option value="marimba">🎷 Jazzy Marimba Bouncy</option>
-              <option value="cosmic">🚀 Petualangan Space Cosmic</option>
+              <option value="retro" id="optBgmRetro">🕹️ 8-Bit Retro Video Game</option>
+              <option value="marimba" id="optBgmMarimba">🎷 Jazzy Marimba Bouncy</option>
+              <option value="cosmic" id="optBgmCosmic">🚀 Petualangan Space Cosmic</option>
             </select>
           </div>
 
           <div class="config-group">
-            <label for="timerToggle">6. Mode Stopwatch:</label>
+            <label for="timerToggle" id="lblTimerToggle">6. Mode Stopwatch:</label>
             <select id="timerToggle" onchange="toggleTimerMode(this.value)">
-              <option value="off" selected>❌ Nonaktif</option>
-              <option value="on">⏱️ Aktifkan Uji Kecepatan</option>
+              <option value="off" id="optTimerOff" selected>❌ Nonaktif</option>
+              <option value="on" id="optTimerOn">⏱️ Aktifkan Uji Kecepatan</option>
             </select>
           </div>
         </div>
 
         <!-- Row 2: Chip Pills Checklist -->
-        <div class="op-section-title">
+        <div class="op-section-title" id="lblOpSection">
           7. Pilihan Operasi Matematika & Tipe Soal:
         </div>
         <div class="checkbox-pills-row">
-          <label class="chip-pill"
+          <label class="chip-pill" id="lblOpSub"
             ><input
               type="checkbox"
               id="opSub"
@@ -1344,7 +1355,7 @@
             />
             ➖ Pengurangan</label
           >
-          <label class="chip-pill"
+          <label class="chip-pill" id="lblOpAdd"
             ><input
               type="checkbox"
               id="opAdd"
@@ -1353,7 +1364,7 @@
             />
             ➕ Penambahan</label
           >
-          <label class="chip-pill"
+          <label class="chip-pill" id="lblOpMul"
             ><input
               type="checkbox"
               id="opMul"
@@ -1361,7 +1372,7 @@
             />
             ✖️ Perkalian</label
           >
-          <label class="chip-pill"
+          <label class="chip-pill" id="lblOpDiv"
             ><input
               type="checkbox"
               id="opDiv"
@@ -1369,7 +1380,7 @@
             />
             ➗ Pembagian</label
           >
-          <label class="chip-pill"
+          <label class="chip-pill" id="lblOpCmp"
             ><input
               type="checkbox"
               id="opCmp"
@@ -1377,7 +1388,7 @@
             />
             ⚖️ Perbandingan (&lt; / &gt; / =)</label
           >
-          <label class="chip-pill"
+          <label class="chip-pill" id="lblOpWord"
             ><input
               type="checkbox"
               id="opWord"
@@ -1389,7 +1400,7 @@
 
         <!-- Centered Generate Button -->
         <div class="btn-generate-wrapper">
-          <button class="btn-generate" onclick="generateNewQuestions()">
+          <button class="btn-generate" id="btnGenerate" onclick="generateNewQuestions()">
             🎲 Generate Soal Sesuai Pengaturan
           </button>
         </div>
@@ -1397,10 +1408,10 @@
 
       <!-- Action Control Bar -->
       <div class="control-bar">
-        <button class="btn btn-primary" onclick="checkAllAnswers()">
+        <button class="btn btn-primary" id="btnCheck" onclick="checkAllAnswers()">
           ✅ Cek Jawaban
         </button>
-        <button class="btn btn-accent" onclick="toggleScratchpad()">
+        <button class="btn btn-accent" id="btnScratchpad" onclick="toggleScratchpad()">
           ✏️ Buram Digital
         </button>
         <button class="btn btn-purple" onclick="toggleBGM()" id="bgmToggleBtn">
@@ -1413,13 +1424,13 @@
         >
           🔊 Efek Suara: AKTIF
         </button>
-        <button class="btn btn-secondary" onclick="toggleKey()">
+        <button class="btn btn-secondary" id="btnKey" onclick="toggleKey()">
           🔑 Kunci Jawaban
         </button>
-        <button class="btn btn-accent" onclick="resetForm()">
+        <button class="btn btn-accent" id="btnReset" onclick="resetForm()">
           🔄 Ulangi Soal
         </button>
-        <button class="btn btn-secondary" onclick="window.print()">
+        <button class="btn btn-secondary" id="btnPrint" onclick="window.print()">
           🖨️ Cetak Worksheet
         </button>
         <div class="badge-info" id="scoreDisplay">Nilai: - / 100</div>
@@ -1434,7 +1445,7 @@
       <!-- Buku Album Stiker Prestasi -->
       <div class="sticker-card">
         <h3>
-          <span>🦄 Album Stiker Prestasi Anak</span>
+          <span id="lblStickerTitle">🦄 Album Stiker Prestasi Anak</span>
           <span
             id="stickerProgressCount"
             style="font-size: 0.9rem; color: var(--purple); font-weight: 800"
@@ -1442,6 +1453,7 @@
           >
         </h3>
         <p
+          id="lblStickerSub"
           style="
             font-size: 0.85rem;
             color: var(--text-muted);
@@ -1455,9 +1467,9 @@
 
       <!-- Log Riwayat Latihan -->
       <div class="history-card">
-        <h3>📊 Riwayat Latihan & Analisis Perkembangan</h3>
+        <h3 id="lblHistoryTitle">📊 Riwayat Latihan & Analisis Perkembangan</h3>
         <div class="history-list" id="historyList">
-          <span style="color: var(--text-muted); font-size: 0.9rem"
+          <span id="lblHistoryEmpty" style="color: var(--text-muted); font-size: 0.9rem"
             >Belum ada riwayat latihan. Selesaikan soal untuk mencatat
             hasil!</span
           >
@@ -1482,7 +1494,7 @@
           >
             📜 Cetak Sertifikat Juara Matematika
           </button>
-          <button class="btn btn-primary" onclick="closeModal()">Tutup</button>
+          <button class="btn btn-primary" id="lblModalCloseBtn" onclick="closeModal()">Tutup</button>
         </div>
       </div>
     </div>
@@ -1768,8 +1780,9 @@
 
       function interactMascot() {
         playPopSound();
-        const randomTip =
-          mascotTips[Math.floor(Math.random() * mascotTips.length)];
+        const t = i18n[currentLang] || i18n.id;
+        const tips = t.mascotTips || mascotTips;
+        const randomTip = tips[Math.floor(Math.random() * tips.length)];
         setMascotMessage(randomTip, "🐰");
       }
 
@@ -1789,32 +1802,49 @@
           const q = questionsData.find((item) => item.id === qid);
           if (!q) return;
 
-          const textToRead = `Soal nomor ${q.id}. ${q.opTagName}. ${q.instructionText.replace(/<[^>]*>/g, "")}`;
+          const isEn = currentLang === "en";
+          const textToRead = isEn
+            ? `Question number ${q.id}. ${q.opTagName}. ${q.instructionText.replace(/<[^>]*>/g, "")}`
+            : `Soal nomor ${q.id}. ${q.opTagName}. ${q.instructionText.replace(/<[^>]*>/g, "")}`;
+
           const utterance = new SpeechSynthesisUtterance(textToRead);
-          utterance.lang = "id-ID";
+          utterance.lang = isEn ? "en-US" : "id-ID";
           utterance.rate = 0.88;
           utterance.pitch = 1.1;
 
           const voices = window.speechSynthesis.getVoices();
-          const nativeIndoVoice = voices.find(
-            (v) =>
-              (v.lang &&
-                (v.lang === "id-ID" ||
-                  v.lang === "id_ID" ||
-                  v.lang.startsWith("id"))) ||
-              (v.name &&
-                (v.name.toLowerCase().includes("indonesia") ||
-                  v.name.toLowerCase().includes("damayanti") ||
-                  v.name.toLowerCase().includes("wira"))),
-          );
+          let targetVoice;
+          if (isEn) {
+            targetVoice = voices.find(
+              (v) =>
+                v.lang &&
+                (v.lang === "en-US" ||
+                  v.lang === "en_US" ||
+                  v.lang.startsWith("en")),
+            );
+          } else {
+            targetVoice = voices.find(
+              (v) =>
+                (v.lang &&
+                  (v.lang === "id-ID" ||
+                    v.lang === "id_ID" ||
+                    v.lang.startsWith("id"))) ||
+                (v.name &&
+                  (v.name.toLowerCase().includes("indonesia") ||
+                    v.name.toLowerCase().includes("damayanti") ||
+                    v.name.toLowerCase().includes("wira"))),
+            );
+          }
 
-          if (nativeIndoVoice) {
-            utterance.voice = nativeIndoVoice;
+          if (targetVoice) {
+            utterance.voice = targetVoice;
           }
 
           window.speechSynthesis.speak(utterance);
           setMascotMessage(
-            `Mendengarkan Soal #${q.id}... 🔊 Dengarkan baik-baik ya!`,
+            isEn
+              ? `Listening to Question #${q.id}... 🔊 Listen carefully!`
+              : `Mendengarkan Soal #${q.id}... 🔊 Dengarkan baik-baik ya!`,
             "🐰",
           );
         }
@@ -1830,17 +1860,22 @@
 
       function toggleScratchpad() {
         playPopSound();
+        const isEn = currentLang === "en";
         if (sOverlay.style.display === "flex") {
           sOverlay.style.display = "none";
           setMascotMessage(
-            "Kertas buram ditutup! Ayo lanjutkan berhitung!",
+            isEn
+              ? "Scratchpad closed! Let's keep counting!"
+              : "Kertas buram ditutup! Ayo lanjutkan berhitung!",
             "😊",
           );
         } else {
           sOverlay.style.display = "flex";
           resizeScratchpad();
           setMascotMessage(
-            "Gunakan jarimu untuk mencoret-coret angka di sini!",
+            isEn
+              ? "Use your finger or mouse to draw notes here!"
+              : "Gunakan jarimu untuk mencoret-coret angka di sini!",
             "✏️",
           );
         }
@@ -1966,18 +2001,18 @@
       /* STICKER ALBUM REWARDS SYSTEM                              */
       /* ========================================================= */
       const allStickers = [
-        { id: 1, name: "Unicorn Pelangi", icon: "🦄" },
-        { id: 2, name: "Dino Naga", icon: "🐲" },
-        { id: 3, name: "Astronaut", icon: "🚀" },
-        { id: 4, name: "Mahkota Emas", icon: "🏆" },
-        { id: 5, name: "Singa Berani", icon: "🦁" },
-        { id: 6, name: "Lumba-Lumba", icon: "🐬" },
-        { id: 7, name: "Kanvas Seni", icon: "🎨" },
-        { id: 8, name: "Berlian Ajaib", icon: "💎" },
-        { id: 9, name: "Es Krim Raksasa", icon: "🍦" },
-        { id: 10, name: "Beruang Madu", icon: "🧸" },
-        { id: 11, name: "UFO Angkasa", icon: "🛸" },
-        { id: 12, name: "Bintang Juara", icon: "🌟" },
+        { id: 1, name: "Unicorn Pelangi", nameEn: "Rainbow Unicorn", icon: "🦄" },
+        { id: 2, name: "Dino Naga", nameEn: "Dragon Dino", icon: "🐲" },
+        { id: 3, name: "Astronaut", nameEn: "Astronaut", icon: "🚀" },
+        { id: 4, name: "Mahkota Emas", nameEn: "Golden Crown", icon: "🏆" },
+        { id: 5, name: "Singa Berani", nameEn: "Brave Lion", icon: "🦁" },
+        { id: 6, name: "Lumba-Lumba", nameEn: "Dolphin", icon: "🐬" },
+        { id: 7, name: "Kanvas Seni", nameEn: "Art Canvas", icon: "🎨" },
+        { id: 8, name: "Berlian Ajaib", nameEn: "Magic Diamond", icon: "💎" },
+        { id: 9, name: "Es Krim Raksasa", nameEn: "Giant Ice Cream", icon: "🍦" },
+        { id: 10, name: "Beruang Madu", nameEn: "Teddy Bear", icon: "🧸" },
+        { id: 11, name: "UFO Angkasa", nameEn: "Space UFO", icon: "🛸" },
+        { id: 12, name: "Bintang Juara", nameEn: "Champion Star", icon: "🌟" },
       ];
 
       function getUnlockedStickers() {
@@ -2002,16 +2037,18 @@
         const unlocked = getUnlockedStickers();
         const container = document.getElementById("stickerAlbumGrid");
         const countEl = document.getElementById("stickerProgressCount");
+        const isEn = currentLang === "en";
         container.innerHTML = "";
-        countEl.textContent = `Koleksi: ${unlocked.length} / ${allStickers.length}`;
+        countEl.textContent = `${isEn ? "Collection" : "Koleksi"}: ${unlocked.length} / ${allStickers.length}`;
 
         allStickers.forEach((s) => {
           const isUnlocked = unlocked.includes(s.id);
           const card = document.createElement("div");
           card.className = `sticker-item ${isUnlocked ? "unlocked" : ""}`;
+          const stickerTitle = isUnlocked ? (isEn ? s.nameEn : s.name) : (isEn ? "Locked" : "Terkunci");
           card.innerHTML = `
         <div class="sticker-icon">${isUnlocked ? s.icon : "🔒"}</div>
-        <div class="sticker-name">${isUnlocked ? s.name : "Terkunci"}</div>
+        <div class="sticker-name">${stickerTitle}</div>
       `;
           container.appendChild(card);
         });
@@ -2021,33 +2058,285 @@
       /* CORE DATA & LOGIC ENGINE                                  */
       /* ========================================================= */
       const themesList = [
-        { title: "Apel", icon: "🍎" },
-        { title: "Balon", icon: "🎈" },
-        { title: "Bintang", icon: "⭐️" },
-        { title: "Mobil", icon: "🚗" },
-        { title: "Permen", icon: "🍭" },
-        { title: "Donat", icon: "🍩" },
-        { title: "Es Krim", icon: "🍦" },
-        { title: "Ikan", icon: "🐟" },
-        { title: "Cupcake", icon: "🧁" },
-        { title: "Kucing", icon: "🐱" },
-        { title: "Roket", icon: "🚀" },
-        { title: "Kupu-Kupu", icon: "🦋" },
-        { title: "Bunga", icon: "🌼" },
-        { title: "Jeruk", icon: "🍊" },
-        { title: "Biskuit", icon: "🍪" },
-        { title: "Bola", icon: "⚽️" },
-        { title: "Semangka", icon: "🍉" },
-        { title: "Lebah", icon: "🐝" },
-        { title: "Kado", icon: "🎁" },
-        { title: "Boneka", icon: "🧸" },
-        { title: "Stroberi", icon: "🍓" },
-        { title: "Anggur", icon: "🍇" },
-        { title: "Anjing", icon: "🐶" },
-        { title: "Ayam", icon: "🐥" },
-        { title: "Kapal", icon: "⛵️" },
-        { title: "Pesawat", icon: "✈️" },
+        { title: "Apel", titleEn: "Apple", icon: "🍎" },
+        { title: "Balon", titleEn: "Balloon", icon: "🎈" },
+        { title: "Bintang", titleEn: "Star", icon: "⭐️" },
+        { title: "Mobil", titleEn: "Car", icon: "🚗" },
+        { title: "Permen", titleEn: "Candy", icon: "🍭" },
+        { title: "Donat", titleEn: "Donut", icon: "🍩" },
+        { title: "Es Krim", titleEn: "Ice Cream", icon: "🍦" },
+        { title: "Ikan", titleEn: "Fish", icon: "🐟" },
+        { title: "Cupcake", titleEn: "Cupcake", icon: "🧁" },
+        { title: "Kucing", titleEn: "Cat", icon: "🐱" },
+        { title: "Roket", titleEn: "Rocket", icon: "🚀" },
+        { title: "Kupu-Kupu", titleEn: "Butterfly", icon: "🦋" },
+        { title: "Bunga", titleEn: "Flower", icon: "🌼" },
+        { title: "Jeruk", titleEn: "Orange", icon: "🍊" },
+        { title: "Biskuit", titleEn: "Cookie", icon: "🍪" },
+        { title: "Bola", titleEn: "Soccer Ball", icon: "⚽️" },
+        { title: "Semangka", titleEn: "Watermelon", icon: "🍉" },
+        { title: "Lebah", titleEn: "Bee", icon: "🐝" },
+        { title: "Kado", titleEn: "Gift", icon: "🎁" },
+        { title: "Boneka", titleEn: "Teddy Bear", icon: "🧸" },
+        { title: "Stroberi", titleEn: "Strawberry", icon: "🍓" },
+        { title: "Anggur", titleEn: "Grapes", icon: "🍇" },
+        { title: "Anjing", titleEn: "Dog", icon: "🐶" },
+        { title: "Ayam", titleEn: "Chick", icon: "🐥" },
+        { title: "Kapal", titleEn: "Boat", icon: "⛵️" },
+        { title: "Pesawat", titleEn: "Airplane", icon: "✈️" },
       ];
+
+      /* ========================================================= */
+      /* BILINGUAL I18N SYSTEM (INDONESIAN & ENGLISH)             */
+      /* ========================================================= */
+      let currentLang = localStorage.getItem("kids_math_lang") || "id";
+
+      const i18n = {
+        id: {
+          pageTitle: "Super Kids Math Generator & Worksheet",
+          bannerTitle: "✏️ Lembar Latihan Matematika Bergambar 🎈",
+          bannerSub: "Kerjakan latihan matematika di bawah ini dengan bantuan gambar visual yang ceria!",
+          printName: "Nama: ____________________",
+          printClass: "Kelas: _________",
+          printDate: "Tanggal: ____________",
+          printScore: "Nilai: ______ / 100",
+          configTitle: "⚙️ Pengaturan Lembar Soal",
+          themeDefault: "🎨 Tema: Pelangi Ceria",
+          themeDino: "🦖 Tema: Dunia Dinosaurus",
+          themeSpace: "🚀 Tema: Petualangan Angkasa",
+          themeOcean: "🐙 Tema: Bawah Laut",
+          themeFairy: "👑 Tema: Istana Dongeng",
+          lblNumSoal: "1. Jumlah Soal:",
+          soal10: "10 Soal (1 Halaman)",
+          soal20: "20 Soal (2 Halaman)",
+          soal30: "30 Soal (3 Halaman)",
+          lblMaxHasil: "2. Batas Angka Maksimum:",
+          max10: "Di Bawah 10 (TK / PAUD)",
+          max20: "Di Bawah 20 (Kelas 1 SD)",
+          max30: "Di Bawah 30 (Sedang)",
+          max50: "Di Bawah 50 (Tantangan)",
+          lblAnswerMode: "3. Mode Jawaban:",
+          modeInput: "✍️ Input Angka Langsung",
+          modeMc: "🔘 Pilihan Ganda (4 Tombol)",
+          lblLayoutMode: "4. Layout Gambar:",
+          layoutStd: "🎨 Standar Ceria",
+          layoutTen: "🧮 Ten-Frame Grid (5/10-an)",
+          lblBgmStyle: "5. Genre Musik BGM:",
+          bgmLullaby: "🎵 Ceria & Santai (Happy Lullaby)",
+          bgmRetro: "🕹️ 8-Bit Retro Video Game",
+          bgmMarimba: "🎷 Jazzy Marimba Bouncy",
+          bgmCosmic: "🚀 Petualangan Space Cosmic",
+          lblTimerToggle: "6. Mode Stopwatch:",
+          timerOff: "❌ Nonaktif",
+          timerOn: "⏱️ Aktifkan Uji Kecepatan",
+          opSectionTitle: "7. Pilihan Operasi Matematika & Tipe Soal:",
+          opSub: "➖ Pengurangan",
+          opAdd: "➕ Penambahan",
+          opMul: "✖️ Perkalian",
+          opDiv: "➗ Pembagian",
+          opCmp: "⚖️ Perbandingan (< / > / =)",
+          opWord: "📖 Soal Cerita",
+          btnGenerate: "🎲 Generate Soal Sesuai Pengaturan",
+          btnCheck: "✅ Cek Jawaban",
+          btnScratchpad: "✏️ Buram Digital",
+          btnBGMOn: "🎵 Musik: AKTIF",
+          btnBGMOff: "🎵 Musik: MATI",
+          btnSFXOn: "🔊 Efek Suara: AKTIF",
+          btnSFXOff: "🔇 Efek Suara: MATI",
+          btnKey: "🔑 Kunci Jawaban",
+          btnReset: "🔄 Ulangi Soal",
+          btnPrint: "🖨️ Cetak Worksheet",
+          scoreText: "Nilai: ",
+          stickerTitle: "🦄 Album Stiker Prestasi Anak",
+          stickerCount: "Koleksi: ",
+          stickerSub: "Dapatkan Nilai 100 pada latihan untuk membuka stiker kartun langka!",
+          historyTitle: "📊 Riwayat Latihan & Analisis Perkembangan",
+          historyEmpty: "Belum ada riwayat latihan. Selesaikan soal untuk mencatat hasil!",
+          scratchpadTitle: "✏️ Kertas Buram Digital Anak",
+          scratchpadClear: "🔄 Hapus Coretan",
+          scratchpadClose: "❌ Tutup Buram",
+          mascotDefault: "Halo! Aku Kiko 🐰. Yuk kita belajar berhitung bersama!",
+          mascotTips: [
+            "Tip Kiko 🐰: Hitung gambar satu per satu dengan teliti ya!",
+            "Tip Kiko 🐰: Jika bingung, gunakan tombol ✏️ Buram Digital di atas!",
+            "Tip Kiko 🐰: Kamu bisa mencoret gambar ❌ untuk memudahkan pengurangan!",
+            "Tip Kiko 🐰: Semangat! Dapatkan Nilai 100 untuk koleksi Stiker Hadiah 🦄!",
+            "Tip Kiko 🐰: Klik tombol 📢 Dengar pada soal jika ingin didengarkan suaranya!"
+          ]
+        },
+        en: {
+          pageTitle: "Super Kids Math Generator & Worksheet",
+          bannerTitle: "✏️ Illustrated Kids Math Practice Worksheet 🎈",
+          bannerSub: "Solve the fun math exercises below with the help of colorful visual images!",
+          printName: "Name: ____________________",
+          printClass: "Grade: _________",
+          printDate: "Date: ____________",
+          printScore: "Score: ______ / 100",
+          configTitle: "⚙️ Worksheet Settings",
+          themeDefault: "🎨 Theme: Rainbow Joy",
+          themeDino: "🦖 Theme: Dino World",
+          themeSpace: "🚀 Theme: Space Adventure",
+          themeOcean: "🐙 Theme: Under the Sea",
+          themeFairy: "👑 Theme: Fairy Castle",
+          lblNumSoal: "1. Number of Questions:",
+          soal10: "10 Questions (1 Page)",
+          soal20: "20 Questions (2 Pages)",
+          soal30: "30 Questions (3 Pages)",
+          lblMaxHasil: "2. Maximum Number Limit:",
+          max10: "Under 10 (Kindergarten)",
+          max20: "Under 20 (Grade 1)",
+          max30: "Under 30 (Medium)",
+          max50: "Under 50 (Challenge)",
+          lblAnswerMode: "3. Answer Mode:",
+          modeInput: "✍️ Direct Number Input",
+          modeMc: "🔘 Multiple Choice (4 Buttons)",
+          lblLayoutMode: "4. Image Layout:",
+          layoutStd: "🎨 Standard Playful",
+          layoutTen: "🧮 Ten-Frame Grid (5s & 10s)",
+          lblBgmStyle: "5. BGM Music Genre:",
+          bgmLullaby: "🎵 Playful & Relaxing (Lullaby)",
+          bgmRetro: "🕹️ 8-Bit Retro Video Game",
+          bgmMarimba: "🎷 Jazzy Marimba Bouncy",
+          bgmCosmic: "🚀 Cosmic Space Adventure",
+          lblTimerToggle: "6. Stopwatch Mode:",
+          timerOff: "❌ Off",
+          timerOn: "⏱️ Enable Speed Test",
+          opSectionTitle: "7. Math Operations & Problem Types:",
+          opSub: "➖ Subtraction",
+          opAdd: "➕ Addition",
+          opMul: "✖️ Multiplication",
+          opDiv: "➗ Division",
+          opCmp: "⚖️ Comparison (< / > / =)",
+          opWord: "📖 Word Problems",
+          btnGenerate: "🎲 Generate Questions",
+          btnCheck: "✅ Check Answers",
+          btnScratchpad: "✏️ Digital Scratchpad",
+          btnBGMOn: "🎵 Music: ON",
+          btnBGMOff: "🎵 Music: OFF",
+          btnSFXOn: "🔊 SFX: ON",
+          btnSFXOff: "🔇 SFX: OFF",
+          btnKey: "🔑 Answer Key",
+          btnReset: "🔄 Reset Questions",
+          btnPrint: "🖨️ Print Worksheet",
+          scoreText: "Score: ",
+          stickerTitle: "🦄 Kids Achievement Sticker Album",
+          stickerCount: "Collection: ",
+          stickerSub: "Get a 100% score on any practice test to unlock new rare cartoon stickers!",
+          historyTitle: "📊 Practice History & Progress Analysis",
+          historyEmpty: "No practice history yet. Complete questions to record your score!",
+          scratchpadTitle: "✏️ Digital Scratchpad for Kids",
+          scratchpadClear: "🔄 Clear Canvas",
+          scratchpadClose: "❌ Close Scratchpad",
+          mascotDefault: "Hello! I'm Kiko 🐰. Let's learn math together!",
+          mascotTips: [
+            "Kiko's Tip 🐰: Count the images one by one carefully!",
+            "Kiko's Tip 🐰: If confused, use the ✏️ Digital Scratchpad button above!",
+            "Kiko's Tip 🐰: You can tap images to cross them out (❌) for subtraction!",
+            "Kiko's Tip 🐰: Keep going! Score 100 to collect rare Sticker Rewards 🦄!",
+            "Kiko's Tip 🐰: Click the 📢 Listen button on any question to hear it aloud!"
+          ]
+        }
+      };
+
+      function changeLanguage(lang) {
+        currentLang = lang;
+        localStorage.setItem("kids_math_lang", lang);
+        document.documentElement.lang = lang;
+        playPopSound();
+        applyLanguageDOM();
+        generateNewQuestions();
+        renderStickerAlbum();
+        renderHistoryLog();
+        const t = i18n[currentLang] || i18n.id;
+        setMascotMessage(t.mascotDefault, "🐰");
+      }
+
+      function applyLanguageDOM() {
+        const t = i18n[currentLang] || i18n.id;
+
+        document.title = t.pageTitle;
+        if (document.getElementById("bannerTitle")) document.getElementById("bannerTitle").textContent = t.bannerTitle;
+        if (document.getElementById("bannerSub")) document.getElementById("bannerSub").textContent = t.bannerSub;
+
+        if (document.getElementById("printName")) document.getElementById("printName").textContent = t.printName;
+        if (document.getElementById("printClass")) document.getElementById("printClass").textContent = t.printClass;
+        if (document.getElementById("printDate")) document.getElementById("printDate").textContent = t.printDate;
+        if (document.getElementById("printScore")) document.getElementById("printScore").textContent = t.printScore;
+
+        if (document.getElementById("lblConfigTitle")) document.getElementById("lblConfigTitle").textContent = t.configTitle;
+        if (document.getElementById("optThemeDefault")) document.getElementById("optThemeDefault").textContent = t.themeDefault;
+        if (document.getElementById("optThemeDino")) document.getElementById("optThemeDino").textContent = t.themeDino;
+        if (document.getElementById("optThemeSpace")) document.getElementById("optThemeSpace").textContent = t.themeSpace;
+        if (document.getElementById("optThemeOcean")) document.getElementById("optThemeOcean").textContent = t.themeOcean;
+        if (document.getElementById("optThemeFairy")) document.getElementById("optThemeFairy").textContent = t.themeFairy;
+
+        if (document.getElementById("lblMaxSoal")) document.getElementById("lblMaxSoal").textContent = t.lblNumSoal;
+        if (document.getElementById("optSoal10")) document.getElementById("optSoal10").textContent = t.soal10;
+        if (document.getElementById("optSoal20")) document.getElementById("optSoal20").textContent = t.soal20;
+        if (document.getElementById("optSoal30")) document.getElementById("optSoal30").textContent = t.soal30;
+
+        if (document.getElementById("lblMaxHasil")) document.getElementById("lblMaxHasil").textContent = t.lblMaxHasil;
+        if (document.getElementById("optMax10")) document.getElementById("optMax10").textContent = t.max10;
+        if (document.getElementById("optMax20")) document.getElementById("optMax20").textContent = t.max20;
+        if (document.getElementById("optMax30")) document.getElementById("optMax30").textContent = t.max30;
+        if (document.getElementById("optMax50")) document.getElementById("optMax50").textContent = t.max50;
+
+        if (document.getElementById("lblAnswerMode")) document.getElementById("lblAnswerMode").textContent = t.lblAnswerMode;
+        if (document.getElementById("optModeInput")) document.getElementById("optModeInput").textContent = t.modeInput;
+        if (document.getElementById("optModeMc")) document.getElementById("optModeMc").textContent = t.modeMc;
+
+        if (document.getElementById("lblLayoutMode")) document.getElementById("lblLayoutMode").textContent = t.lblLayoutMode;
+        if (document.getElementById("optLayoutStd")) document.getElementById("optLayoutStd").textContent = t.layoutStd;
+        if (document.getElementById("optLayoutTen")) document.getElementById("optLayoutTen").textContent = t.layoutTen;
+
+        if (document.getElementById("lblBgmStyle")) document.getElementById("lblBgmStyle").textContent = t.lblBgmStyle;
+        if (document.getElementById("optBgmLullaby")) document.getElementById("optBgmLullaby").textContent = t.bgmLullaby;
+        if (document.getElementById("optBgmRetro")) document.getElementById("optBgmRetro").textContent = t.bgmRetro;
+        if (document.getElementById("optBgmMarimba")) document.getElementById("optBgmMarimba").textContent = t.bgmMarimba;
+        if (document.getElementById("optBgmCosmic")) document.getElementById("optBgmCosmic").textContent = t.bgmCosmic;
+
+        if (document.getElementById("lblTimerToggle")) document.getElementById("lblTimerToggle").textContent = t.lblTimerToggle;
+        if (document.getElementById("optTimerOff")) document.getElementById("optTimerOff").textContent = t.timerOff;
+        if (document.getElementById("optTimerOn")) document.getElementById("optTimerOn").textContent = t.timerOn;
+
+        if (document.getElementById("lblOpSection")) document.getElementById("lblOpSection").textContent = t.opSectionTitle;
+
+        const subCb = document.getElementById("opSub");
+        if (document.getElementById("lblOpSub")) {
+          document.getElementById("lblOpSub").childNodes[1].nodeValue = " " + t.opSub;
+        }
+        if (document.getElementById("lblOpAdd")) {
+          document.getElementById("lblOpAdd").childNodes[1].nodeValue = " " + t.opAdd;
+        }
+        if (document.getElementById("lblOpMul")) {
+          document.getElementById("lblOpMul").childNodes[1].nodeValue = " " + t.opMul;
+        }
+        if (document.getElementById("lblOpDiv")) {
+          document.getElementById("lblOpDiv").childNodes[1].nodeValue = " " + t.opDiv;
+        }
+        if (document.getElementById("lblOpCmp")) {
+          document.getElementById("lblOpCmp").childNodes[1].nodeValue = " " + t.opCmp;
+        }
+        if (document.getElementById("lblOpWord")) {
+          document.getElementById("lblOpWord").childNodes[1].nodeValue = " " + t.opWord;
+        }
+
+        if (document.getElementById("btnGenerate")) document.getElementById("btnGenerate").textContent = t.btnGenerate;
+        if (document.getElementById("btnCheck")) document.getElementById("btnCheck").textContent = t.btnCheck;
+        if (document.getElementById("btnScratchpad")) document.getElementById("btnScratchpad").textContent = t.btnScratchpad;
+        if (document.getElementById("bgmToggleBtn")) document.getElementById("bgmToggleBtn").textContent = bgmEnabled ? t.btnBGMOn : t.btnBGMOff;
+        if (document.getElementById("soundToggleBtn")) document.getElementById("soundToggleBtn").textContent = soundEnabled ? t.btnSFXOn : t.btnSFXOff;
+        if (document.getElementById("btnKey")) document.getElementById("btnKey").textContent = t.btnKey;
+        if (document.getElementById("btnReset")) document.getElementById("btnReset").textContent = t.btnReset;
+        if (document.getElementById("btnPrint")) document.getElementById("btnPrint").textContent = t.btnPrint;
+
+        if (document.getElementById("lblStickerTitle")) document.getElementById("lblStickerTitle").textContent = t.stickerTitle;
+        if (document.getElementById("lblStickerSub")) document.getElementById("lblStickerSub").textContent = t.stickerSub;
+        if (document.getElementById("lblHistoryTitle")) document.getElementById("lblHistoryTitle").textContent = t.historyTitle;
+        if (document.getElementById("lblHistoryEmpty")) document.getElementById("lblHistoryEmpty").textContent = t.historyEmpty;
+
+        if (document.getElementById("langSelect")) document.getElementById("langSelect").value = currentLang;
+      }
 
       let questionsData = [];
       let userCrossed = {};
@@ -2059,20 +2348,22 @@
       function changeTheme(themeName) {
         document.documentElement.setAttribute("data-theme", themeName);
         playPopSound();
+        const isEn = currentLang === "en";
         setMascotMessage(
-          `Wah, tema berubah jadi ${themeName.toUpperCase()}! 🎨 Cantik sekali!`,
+          isEn ? `Theme changed to ${themeName.toUpperCase()}! 🎨 So pretty!` : `Wah, tema berubah jadi ${themeName.toUpperCase()}! 🎨 Cantik sekali!`,
           "🥳",
         );
       }
 
       function toggleTimerMode(val) {
         const badge = document.getElementById("timerBadge");
+        const isEn = currentLang === "en";
         if (val === "on") {
           badge.style.display = "flex";
           resetTimer();
           startTimer();
           setMascotMessage(
-            "Uji kecepatan aktif! Siap-siap berhitung cepat! ⏱️",
+            isEn ? "Speed test active! Get ready to calculate fast! ⏱️" : "Uji kecepatan aktif! Siap-siap berhitung cepat! ⏱️",
             "⏱️",
           );
         } else {
@@ -2111,6 +2402,7 @@
           parseInt(document.getElementById("maxSoal").value, 10) || 20;
         const maxVal =
           parseInt(document.getElementById("maxHasil").value, 10) || 30;
+        const isEn = currentLang === "en";
 
         const selectedOps = [];
         if (document.getElementById("opSub").checked) selectedOps.push("sub");
@@ -2150,86 +2442,116 @@
             opSymbol = "×";
             opTagClass = isWordQuestion ? "op-word" : "op-mul";
             opTagName = isWordQuestion
-              ? "Soal Cerita (Perkalian)"
-              : "Perkalian";
+              ? (isEn ? "Word Problem (Multiplication)" : "Soal Cerita (Perkalian)")
+              : (isEn ? "Multiplication" : "Perkalian");
             num1 = Math.floor(Math.random() * 3) + 2;
             const maxFactor = Math.max(2, Math.floor(maxVal / num1));
             num2 = Math.floor(Math.random() * (maxFactor - 1)) + 2;
             expected = num1 * num2;
 
             if (isWordQuestion) {
-              instructionText = `📖 Budi punya <strong>${num1}</strong> kotak ${theme.icon}, masing-masing berisi <strong>${num2}</strong> ${theme.icon}. Berapa total ${theme.icon} Budi?`;
+              instructionText = isEn
+                ? `📖 Budi has <strong>${num1}</strong> boxes of ${theme.icon}, each containing <strong>${num2}</strong> ${theme.icon}. How many ${theme.icon} in total?`
+                : `📖 Budi punya <strong>${num1}</strong> kotak ${theme.icon}, masing-masing berisi <strong>${num2}</strong> ${theme.icon}. Berapa total ${theme.icon} Budi?`;
             } else {
-              instructionText = `Hitung total dari <strong>${num1}</strong> kelompok @ <strong>${num2}</strong> ${theme.icon}!`;
+              instructionText = isEn
+                ? `Count total of <strong>${num1}</strong> groups @ <strong>${num2}</strong> ${theme.icon}!`
+                : `Hitung total dari <strong>${num1}</strong> kelompok @ <strong>${num2}</strong> ${theme.icon}!`;
             }
-            helperText = `<span>Jumlah Kelompok: <strong>${num1}</strong></span><span>Isi per Kelompok: <strong>${num2}</strong></span>`;
+            helperText = isEn
+              ? `<span>Groups: <strong>${num1}</strong></span><span>Items per Group: <strong>${num2}</strong></span>`
+              : `<span>Jumlah Kelompok: <strong>${num1}</strong></span><span>Isi per Kelompok: <strong>${num2}</strong></span>`;
           } else if (op === "add") {
             opSymbol = "+";
             opTagClass = isWordQuestion ? "op-word" : "op-add";
             opTagName = isWordQuestion
-              ? "Soal Cerita (Penambahan)"
-              : "Penambahan";
+              ? (isEn ? "Word Problem (Addition)" : "Soal Cerita (Penambahan)")
+              : (isEn ? "Addition" : "Penambahan");
             num1 = Math.floor(Math.random() * (maxVal - 2)) + 1;
             num2 = Math.floor(Math.random() * (maxVal - num1)) + 1;
             expected = num1 + num2;
 
             if (isWordQuestion) {
-              instructionText = `📖 Budi punya <strong>${num1}</strong> ${theme.icon}, diberi Ani <strong>${num2}</strong> ${theme.icon} lagi. Berapa total ${theme.icon} Budi?`;
+              instructionText = isEn
+                ? `📖 Budi has <strong>${num1}</strong> ${theme.icon}, gets <strong>${num2}</strong> more ${theme.icon} from Ani. How many ${theme.icon} in total?`
+                : `📖 Budi punya <strong>${num1}</strong> ${theme.icon}, diberi Ani <strong>${num2}</strong> ${theme.icon} lagi. Berapa total ${theme.icon} Budi?`;
             } else {
-              instructionText = `Hitung gabungan <strong>${num1}</strong> ditambah <strong>${num2}</strong> ${theme.icon}!`;
+              instructionText = isEn
+                ? `Count <strong>${num1}</strong> plus <strong>${num2}</strong> ${theme.icon} combined!`
+                : `Hitung gabungan <strong>${num1}</strong> ditambah <strong>${num2}</strong> ${theme.icon}!`;
             }
-            helperText = `<span>Kelompok A: <strong>${num1}</strong></span><span>Kelompok B: <strong>${num2}</strong></span>`;
+            helperText = isEn
+              ? `<span>Group A: <strong>${num1}</strong></span><span>Group B: <strong>${num2}</strong></span>`
+              : `<span>Kelompok A: <strong>${num1}</strong></span><span>Kelompok B: <strong>${num2}</strong></span>`;
           } else if (op === "div") {
             opSymbol = "÷";
             opTagClass = isWordQuestion ? "op-word" : "op-div";
             opTagName = isWordQuestion
-              ? "Soal Cerita (Pembagian)"
-              : "Pembagian";
+              ? (isEn ? "Word Problem (Division)" : "Soal Cerita (Pembagian)")
+              : (isEn ? "Division" : "Pembagian");
             num2 = Math.floor(Math.random() * 3) + 2;
             const maxQuotient = Math.max(2, Math.floor(maxVal / num2));
             expected = Math.floor(Math.random() * (maxQuotient - 1)) + 2;
             num1 = expected * num2;
 
             if (isWordQuestion) {
-              instructionText = `📖 Budi punya <strong>${num1}</strong> ${theme.icon}, dibagi rata ke <strong>${num2}</strong> temannya. Berapa yang didapat setiap teman?`;
+              instructionText = isEn
+                ? `📖 Budi has <strong>${num1}</strong> ${theme.icon}, shared equally among <strong>${num2}</strong> friends. How many does each friend get?`
+                : `📖 Budi punya <strong>${num1}</strong> ${theme.icon}, dibagi rata ke <strong>${num2}</strong> temannya. Berapa yang didapat setiap teman?`;
             } else {
-              instructionText = `Bagi <strong>${num1}</strong> ${theme.icon} rata ke <strong>${num2}</strong> kelompok!`;
+              instructionText = isEn
+                ? `Divide <strong>${num1}</strong> ${theme.icon} equally into <strong>${num2}</strong> groups!`
+                : `Bagi <strong>${num1}</strong> ${theme.icon} rata ke <strong>${num2}</strong> kelompok!`;
             }
-            helperText = `<span>Total: <strong>${num1}</strong></span><span>Dibagi ke: <strong>${num2} Kelompok</strong></span>`;
+            helperText = isEn
+              ? `<span>Total: <strong>${num1}</strong></span><span>Divided by: <strong>${num2} Groups</strong></span>`
+              : `<span>Total: <strong>${num1}</strong></span><span>Dibagi ke: <strong>${num2} Kelompok</strong></span>`;
           } else if (op === "cmp") {
             opSymbol = "vs";
             opTagClass = isWordQuestion ? "op-word" : "op-cmp";
             opTagName = isWordQuestion
-              ? "Soal Cerita (Perbandingan)"
-              : "Perbandingan";
+              ? (isEn ? "Word Problem (Comparison)" : "Soal Cerita (Perbandingan)")
+              : (isEn ? "Comparison" : "Perbandingan");
             num1 = Math.floor(Math.random() * maxVal) + 1;
             num2 = Math.floor(Math.random() * maxVal) + 1;
             expected = num1 > num2 ? ">" : num1 < num2 ? "<" : "=";
 
             if (isWordQuestion) {
-              instructionText = `📖 Budi punya <strong>${num1}</strong> ${theme.icon} dan Ani punya <strong>${num2}</strong> ${theme.icon}. Bandingkan (Isi &lt;, &gt;, atau =)`;
+              instructionText = isEn
+                ? `📖 Budi has <strong>${num1}</strong> ${theme.icon} and Ani has <strong>${num2}</strong> ${theme.icon}. Compare (&lt;, &gt;, or =)`
+                : `📖 Budi punya <strong>${num1}</strong> ${theme.icon} dan Ani punya <strong>${num2}</strong> ${theme.icon}. Bandingkan (Isi &lt;, &gt;, atau =)`;
             } else {
-              instructionText = `Bandingkan <strong>${num1}</strong> ${theme.icon} dan <strong>${num2}</strong> ${theme.icon} (Isi &lt;, &gt;, atau =)`;
+              instructionText = isEn
+                ? `Compare <strong>${num1}</strong> ${theme.icon} and <strong>${num2}</strong> ${theme.icon} (&lt;, &gt;, or =)`
+                : `Bandingkan <strong>${num1}</strong> ${theme.icon} dan <strong>${num2}</strong> ${theme.icon} (Isi &lt;, &gt;, atau =)`;
             }
-            helperText = `<span>Kelompok Kiri: <strong>${num1}</strong></span><span>Kelompok Kanan: <strong>${num2}</strong></span>`;
+            helperText = isEn
+              ? `<span>Left Group: <strong>${num1}</strong></span><span>Right Group: <strong>${num2}</strong></span>`
+              : `<span>Kelompok Kiri: <strong>${num1}</strong></span><span>Kelompok Kanan: <strong>${num2}</strong></span>`;
           } else {
             // op === 'sub'
             opSymbol = "−";
             opTagClass = isWordQuestion ? "op-word" : "op-sub";
             opTagName = isWordQuestion
-              ? "Soal Cerita (Pengurangan)"
-              : "Pengurangan";
+              ? (isEn ? "Word Problem (Subtraction)" : "Soal Cerita (Pengurangan)")
+              : (isEn ? "Subtraction" : "Pengurangan");
             const minN = Math.min(6, maxVal);
             num1 = Math.floor(Math.random() * (maxVal - minN + 1)) + minN;
             num2 = Math.floor(Math.random() * (num1 - 2)) + 1;
             expected = num1 - num2;
 
             if (isWordQuestion) {
-              instructionText = `📖 Budi punya <strong>${num1}</strong> ${theme.icon}, diberikan ke Ani <strong>${num2}</strong>. Berapa sisa ${theme.icon} Budi?`;
+              instructionText = isEn
+                ? `📖 Budi has <strong>${num1}</strong> ${theme.icon}, gives <strong>${num2}</strong> to Ani. How many ${theme.icon} does Budi have left?`
+                : `📖 Budi punya <strong>${num1}</strong> ${theme.icon}, diberikan ke Ani <strong>${num2}</strong>. Berapa sisa ${theme.icon} Budi?`;
             } else {
-              instructionText = `Coret atau silang <strong>${num2}</strong> ${theme.icon}, lalu hitung sisanya!`;
+              instructionText = isEn
+                ? `Cross out <strong>${num2}</strong> ${theme.icon}, then count the remaining!`
+                : `Coret atau silang <strong>${num2}</strong> ${theme.icon}, lalu hitung sisanya!`;
             }
-            helperText = `<span>Total Objek: <strong>${num1}</strong></span><span>Dikurangi: <strong>${num2}</strong></span>`;
+            helperText = isEn
+              ? `<span>Total Objects: <strong>${num1}</strong></span><span>Minus: <strong>${num2}</strong></span>`
+              : `<span>Total Objek: <strong>${num1}</strong></span><span>Dikurangi: <strong>${num2}</strong></span>`;
           }
 
           if (op === "cmp") {
@@ -2248,7 +2570,7 @@
 
           newQuestions.push({
             id: i,
-            title: `${theme.title} ${theme.icon}`,
+            title: `${isEn ? theme.titleEn : theme.title} ${theme.icon}`,
             opType: op,
             opSymbol: opSymbol,
             opTagClass: opTagClass,
@@ -2276,6 +2598,7 @@
         const splitPoint = Math.ceil(totalSoal / 2);
         const mode = document.getElementById("answerMode").value;
         const layout = document.getElementById("layoutMode").value;
+        const isEn = currentLang === "en";
 
         questionsData.forEach((q) => {
           userCrossed[q.id] = 0;
@@ -2319,21 +2642,21 @@
 
           card.innerHTML = `
         <div class="card-header">
-          <span class="question-number">Soal #${q.id}</span>
+          <span class="question-number">${isEn ? "Question" : "Soal"} #${q.id}</span>
           <span class="op-tag ${q.opTagClass}">${q.opTagName}</span>
-          <button class="btn-speak" onclick="speakQuestion(${q.id})">📢 Dengar</button>
+          <button class="btn-speak" onclick="speakQuestion(${q.id})">${isEn ? "📢 Listen" : "📢 Dengar"}</button>
           <span class="question-title">${q.title}</span>
         </div>
         <div class="question-instruction">
           <span>${q.instructionText}</span>
-          ${q.opType === "sub" ? `<span id="cross-count-${q.id}" style="font-size:0.8rem; color:#6C5CE7; font-weight:800;">Dicoret: 0 / ${q.num2}</span>` : ""}
+          ${q.opType === "sub" ? `<span id="cross-count-${q.id}" style="font-size:0.8rem; color:#6C5CE7; font-weight:800;">${isEn ? "Crossed" : "Dicoret"}: 0 / ${q.num2}</span>` : ""}
         </div>
         <div class="visual-container">
           <div class="items-grid ${layout === "tenframe" ? "ten-frame-grid" : ""}">${iconsHTML}</div>
           <div class="visual-helper">${q.helperText}</div>
         </div>
         ${answerInputHTML}
-        <div class="key-hint" id="key-${q.id}" style="display: ${showKey ? "block" : "none"};">Kunci: <strong>${q.expected}</strong></div>
+        <div class="key-hint" id="key-${q.id}" style="display: ${showKey ? "block" : "none"};">${isEn ? "Key" : "Kunci"}: <strong>${q.expected}</strong></div>
       `;
           container.appendChild(card);
 
@@ -2358,15 +2681,18 @@
           userCrossed[qid]++;
         }
 
+        const isEn = currentLang === "en";
         const countEl = document.getElementById(`cross-count-${qid}`);
         if (countEl && q.opType === "sub") {
-          countEl.textContent = `Dicoret: ${userCrossed[qid]} / ${q.num2}`;
+          countEl.textContent = `${isEn ? "Crossed" : "Dicoret"}: ${userCrossed[qid]} / ${q.num2}`;
           countEl.style.color =
             userCrossed[qid] === q.num2 ? "#38B000" : "#6C5CE7";
         }
 
         setMascotMessage(
-          `Bagus! Kamu mencoret gambar di Soal #${qid}! ${q.icon}`,
+          isEn
+            ? `Great! You crossed out images in Question #${qid}! ${q.icon}`
+            : `Bagus! Kamu mencoret gambar di Soal #${qid}! ${q.icon}`,
           "✏️",
         );
       }
@@ -2374,6 +2700,7 @@
       function selectChoice(qid, val) {
         playPopSound();
         const q = questionsData.find((item) => item.id === qid);
+        const isEn = currentLang === "en";
         q.options.forEach((opt) => {
           const btn = document.getElementById(`choice-${qid}-${opt}`);
           if (btn) btn.classList.remove("selected");
@@ -2386,11 +2713,18 @@
         // Direct real-time evaluation for multiple choice
         if (String(val) === String(q.expected)) {
           playCorrectSound();
-          setMascotMessage(`Yey! Pilihanmu ${val} BENAR! 🌟 Hore!`, "⭐");
+          setMascotMessage(
+            isEn
+              ? `Yay! Choice ${val} is CORRECT! 🌟 Hooray!`
+              : `Yey! Pilihanmu ${val} BENAR! 🌟 Hore!`,
+            "⭐",
+          );
         } else {
           playWrongSound();
           setMascotMessage(
-            `Oops, Pilihan ${val} belum tepat. Coba lagi yuk! 💪`,
+            isEn
+              ? `Oops, Choice ${val} is not quite right. Try again! 💪`
+              : `Oops, Pilihan ${val} belum tepat. Coba lagi yuk! 💪`,
             "💪",
           );
         }
@@ -2400,14 +2734,19 @@
         playPopSound();
         questionsData = createCustomQuestionsData();
         renderQuestions();
-        document.getElementById("scoreDisplay").textContent = "Nilai: - / 100";
+        const isEn = currentLang === "en";
+        document.getElementById("scoreDisplay").textContent = isEn
+          ? "Score: - / 100"
+          : "Nilai: - / 100";
 
         if (document.getElementById("timerToggle").value === "on") {
           startTimer();
         }
 
         setMascotMessage(
-          `Soal baru sudah siap! Selamat berhitung ya! 🎲`,
+          isEn
+            ? "New questions are ready! Happy counting! 🎲"
+            : "Soal baru sudah siap! Selamat berhitung ya! 🎲",
           "🎉",
         );
       }
@@ -2417,6 +2756,7 @@
         const input = document.getElementById(`input-${id}`);
         const status = document.getElementById(`status-${id}`);
         const val = input.value.trim();
+        const isEn = currentLang === "en";
 
         if (val === "") {
           status.textContent = "";
@@ -2429,13 +2769,20 @@
         if (valStr === expectedStr) {
           status.textContent = "✅";
           playCorrectSound();
-          setMascotMessage(`Yey! Jawaban Soal #${id} BENAR! 🌟 Hore!`, "⭐");
+          setMascotMessage(
+            isEn
+              ? `Yay! Answer for Question #${id} is CORRECT! 🌟 Hooray!`
+              : `Yey! Jawaban Soal #${id} BENAR! 🌟 Hore!`,
+            "⭐",
+          );
         } else if (valStr.length >= expectedStr.length) {
           // User typed enough digits, but answer is wrong
           status.textContent = "❌";
           playWrongSound();
           setMascotMessage(
-            `Oops, Soal #${id} belum tepat. Coba hitung lagi yuk! 💪`,
+            isEn
+              ? `Oops, Question #${id} is not quite right. Try again! 💪`
+              : `Oops, Soal #${id} belum tepat. Coba hitung lagi yuk! 💪`,
             "💪",
           );
         } else {
@@ -2447,6 +2794,7 @@
       function checkAllAnswers() {
         let correctCount = 0;
         const mode = document.getElementById("answerMode").value;
+        const isEn = currentLang === "en";
 
         questionsData.forEach((q) => {
           const status = document.getElementById(`status-${q.id}`);
@@ -2468,8 +2816,9 @@
         });
 
         const score = Math.round((correctCount / questionsData.length) * 100);
-        document.getElementById("scoreDisplay").textContent =
-          `Nilai: ${score} / 100 (${correctCount}/${questionsData.length})`;
+        document.getElementById("scoreDisplay").textContent = isEn
+          ? `Score: ${score} / 100 (${correctCount}/${questionsData.length})`
+          : `Nilai: ${score} / 100 (${correctCount}/${questionsData.length})`;
 
         if (document.getElementById("timerToggle").value === "on") {
           stopTimer();
@@ -2481,36 +2830,55 @@
         const certBtn = document.getElementById("certBtn");
 
         if (score === 100) {
-          modalTitle.textContent = "Luar Biasa! 🌟 Sempurna!";
-          modalBody.textContent = `Selamat! Kamu menjawab semua ${questionsData.length} soal dengan BENAR! Kamu Juara Matematika! 🏆`;
+          modalTitle.textContent = isEn
+            ? "Outstanding! 🌟 Perfect!"
+            : "Luar Biasa! 🌟 Sempurna!";
+          modalBody.textContent = isEn
+            ? `Congratulations! You answered all ${questionsData.length} questions CORRECTLY! You are a Math Champion! 🏆`
+            : `Selamat! Kamu menjawab semua ${questionsData.length} soal dengan BENAR! Kamu Juara Matematika! 🏆`;
           certBtn.style.display = "block";
+          certBtn.textContent = isEn
+            ? "📜 Print Math Champion Certificate"
+            : "📜 Cetak Sertifikat Juara Matematika";
           playVictorySound();
           triggerConfetti();
 
           const newSticker = unlockRandomSticker();
           if (newSticker) {
-            modalBody.textContent += ` 🎉 Hadiah Stiker Baru: ${newSticker.icon} ${newSticker.name}!`;
+            modalBody.textContent += isEn
+              ? ` 🎉 New Sticker Reward: ${newSticker.icon} ${newSticker.name}!`
+              : ` 🎉 Hadiah Stiker Baru: ${newSticker.icon} ${newSticker.name}!`;
           }
           setMascotMessage(
-            "LUAR BIASA 100! Kamu Juara Matematika Sejati! 🏆🎉",
+            isEn
+              ? "OUTSTANDING 100! You are a True Math Champion! 🏆🎉"
+              : "LUAR BIASA 100! Kamu Juara Matematika Sejati! 🏆🎉",
             "🏆",
           );
         } else if (score >= 70) {
-          modalTitle.textContent = "Kerja Bagus! 👍";
-          modalBody.textContent = `Kamu menjawab ${correctCount} dari ${questionsData.length} soal dengan benar. Ayo periksa lagi yang belum tepat!`;
+          modalTitle.textContent = isEn ? "Great Job! 👍" : "Kerja Bagus! 👍";
+          modalBody.textContent = isEn
+            ? `You answered ${correctCount} out of ${questionsData.length} questions correctly. Check the rest!`
+            : `Kamu menjawab ${correctCount} dari ${questionsData.length} soal dengan benar. Ayo periksa lagi yang belum tepat!`;
           certBtn.style.display = "none";
           playCorrectSound();
           setMascotMessage(
-            `Hebat! Nilaimu ${score}! Sedikit lagi sempurna! 👍`,
+            isEn
+              ? `Great! Your score is ${score}! Almost perfect! 👍`
+              : `Hebat! Nilaimu ${score}! Sedikit lagi sempurna! 👍`,
             "👍",
           );
         } else {
-          modalTitle.textContent = "Semangat Belajar! 💪";
-          modalBody.textContent = `Kamu menjawab ${correctCount} dari ${questionsData.length} soal. Yuk latihan lagi dan gunakan bantuan gambar!`;
+          modalTitle.textContent = isEn ? "Keep Trying! 💪" : "Semangat Belajar! 💪";
+          modalBody.textContent = isEn
+            ? `You answered ${correctCount} out of ${questionsData.length} questions. Practice again with the pictures!`
+            : `Kamu menjawab ${correctCount} dari ${questionsData.length} soal. Yuk latihan lagi dan gunakan bantuan gambar!`;
           certBtn.style.display = "none";
           playWrongSound();
           setMascotMessage(
-            `Jangan berkecil hati! Ayo latihan lagi bersama Kiko! 💪`,
+            isEn
+              ? "Don't give up! Let's practice again with Kiko! 💪"
+              : "Jangan berkecil hati! Ayo latihan lagi bersama Kiko! 💪",
             "💪",
           );
         }
@@ -2543,13 +2911,19 @@
           localStorage.getItem("math_history") || "[]",
         );
         const container = document.getElementById("historyList");
-        if (history.length === 0) return;
+        const isEn = currentLang === "en";
+        const t = i18n[currentLang] || i18n.id;
+
+        if (history.length === 0) {
+          container.innerHTML = `<span id="lblHistoryEmpty" style="color: var(--text-muted); font-size: 0.9rem">${t.historyEmpty}</span>`;
+          return;
+        }
 
         container.innerHTML = "";
         history.forEach((item, idx) => {
           const badge = document.createElement("div");
           badge.className = "history-badge";
-          badge.innerHTML = `🏆 Sesi #${history.length - idx}: <strong>${item.score} / 100</strong> (${item.correct}/${item.total}) - <em>${item.time}</em>`;
+          badge.innerHTML = `🏆 ${isEn ? "Session" : "Sesi"} #${history.length - idx}: <strong>${item.score} / 100</strong> (${item.correct}/${item.total}) - <em>${item.time}</em>`;
           container.appendChild(badge);
         });
       }
@@ -2564,6 +2938,7 @@
 
       function resetForm() {
         playPopSound();
+        const isEn = currentLang === "en";
         questionsData.forEach((q) => {
           const input = document.getElementById(`input-${q.id}`);
           const status = document.getElementById(`status-${q.id}`);
@@ -2574,7 +2949,7 @@
           userSelectedAnswers[q.id] = undefined;
 
           const countEl = document.getElementById(`cross-count-${q.id}`);
-          if (countEl) countEl.textContent = `Dicoret: 0 / ${q.num2}`;
+          if (countEl) countEl.textContent = `${isEn ? "Crossed" : "Dicoret"}: 0 / ${q.num2}`;
 
           for (let i = 0; i < 36; i++) {
             const itemEl = document.getElementById(`item-${q.id}-${i}`);
@@ -2587,7 +2962,9 @@
           });
         });
 
-        document.getElementById("scoreDisplay").textContent = "Nilai: - / 100";
+        document.getElementById("scoreDisplay").textContent = isEn
+          ? "Score: - / 100"
+          : "Nilai: - / 100";
         if (document.getElementById("timerToggle").value === "on") {
           startTimer();
         }
@@ -2598,6 +2975,7 @@
       }
 
       // Boot Engine
+      applyLanguageDOM();
       renderStickerAlbum();
       renderHistoryLog();
       generateNewQuestions();
