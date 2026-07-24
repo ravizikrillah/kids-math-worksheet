@@ -1,0 +1,20 @@
+{
+  "name": "kids-math-worksheet",
+  "version": "1.0.0",
+  "description": "Aplikasi Lembar Kerja Matematika Interaktif Bergambar Anak-Anak (Pengurangan, Penambahan, Perkalian, Pembagian)",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "format": "npx prettier --write index.html"
+  },
+  "keywords": [
+    "math",
+    "kids",
+    "worksheet",
+    "interactive",
+    "education",
+    "printable"
+  ],
+  "author": "Antigravity",
+  "license": "MIT"
+}
