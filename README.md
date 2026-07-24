@@ -1,5 +1,9 @@
 # ✏️ Super Kids Math Generator & Worksheet 🎈
 
+[![Live PWA Demo](https://img.shields.io/badge/Live_Demo-https%3A%2F%2Fkids--math--worksheet.vercel.app%2F-0070f3?style=for-the-badge&logo=vercel&logoColor=white)](https://kids-math-worksheet.vercel.app/)
+
+> **🌐 Live Demo & PWA URL:** [https://kids-math-worksheet.vercel.app/](https://kids-math-worksheet.vercel.app/)
+
 Aplikasi web latihan matematika interaktif dan cetak untuk anak-anak dengan fitur audio visual, gamifikasi, 6 jenis tipe soal, 5 tema desain visual, PWA Fullscreen, serta aplikasi native Android.
 
 ![Banner Preview](assets/kids_math_banner.jpg)

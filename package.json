@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Aplikasi Lembar Kerja Matematika Interaktif Bergambar Anak-Anak (Pengurangan, Penambahan, Perkalian, Pembagian)",
   "main": "index.html",
+  "homepage": "https://kids-math-worksheet.vercel.app/",
   "scripts": {
     "start": "npx serve .",
     "format": "npx prettier --write index.html",
