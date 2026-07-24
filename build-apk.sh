@@ -32,7 +32,7 @@ fi
 # 3. Build aset web ke direktori www/
 echo "📦 Menyiapkan aset web..."
 mkdir -p www
-cp -R index.html assets manifest.json www/
+cp -R index.html assets manifest.json sw.js www/
 
 # 4. Sinkronisasi aset ke project Capacitor Android
 echo "🔄 Menyinkronkan aset ke project Android..."
