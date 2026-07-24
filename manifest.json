@@ -1,0 +1,17 @@
+{
+  "name": "Super Kids Math Worksheet",
+  "short_name": "KidsMath",
+  "description": "Aplikasi Lembar Kerja Matematika Interaktif Bergambar Anak-Anak",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f7fe",
+  "theme_color": "#ff5964",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "assets/kids_math_banner.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
