@@ -5,6 +5,7 @@
 *.key
 .env
 .env.*
+.vercel/
 release-key.jks
 android/app/release-key.jks
 
